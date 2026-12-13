@@ -8,6 +8,9 @@
 static void *xfb = nullptr;
 static GXRModeObj *rmode = nullptr;
 
+// GX requires a valid, 32-byte-aligned command FIFO buffer.
+static u8 gx_fifo[256 * 1024] ATTRIBUTE_ALIGN(32);
+
 static void drawQuad(const guVector &a, const guVector &b,
                      const guVector &c, const guVector &d,
                      u8 red, u8 green, u8 blue)
@@ -62,7 +65,7 @@ static void drawPlayer()
 
 static void initGX()
 {
-    GX_Init(nullptr, 0);
+    GX_Init(gx_fifo, sizeof(gx_fifo));
 
     GX_SetViewport(0.0f, 0.0f, (f32)rmode->fbWidth,
                    (f32)rmode->efbHeight, 0.0f, 1.0f);
