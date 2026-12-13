@@ -77,7 +77,9 @@ static void initGX()
     GX_SetCopyClear((GXColor){18, 28, 48, 255}, 0x00ffffff);
 
     GX_SetCullMode(GX_CULL_NONE);
-    GX_SetZMode(GX_TRUE, GX_LEQUAL, GX_TRUE);
+    // Draw ground first and player afterward; disable depth testing for this prototype
+    // so an uncleared EFB depth buffer cannot hide the player cube.
+    GX_SetZMode(GX_FALSE, GX_ALWAYS, GX_FALSE);
     GX_SetColorUpdate(GX_TRUE);
     GX_SetAlphaUpdate(GX_TRUE);
     GX_SetNumChans(1);
