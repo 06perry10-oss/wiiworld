@@ -1,0 +1,30 @@
+name: Build Wii World 0.1.0
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: devkitpro/devkitppc:latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+      - name: Verify Wii compiler
+        run: powerpc-eabi-g++ --version
+      - name: Compile Wii World
+        run: make
+      - name: Verify DOL
+        run: test -s Wii-World.dol
+      - name: Upload DOL
+        uses: actions/upload-artifact@v4
+        with:
+          name: Wii-World-0.1.0-DOL
+          path: Wii-World.dol
+          if-no-files-found: error
