@@ -74,7 +74,8 @@ static void initGX()
     GX_SetDispCopyDst(rmode->fbWidth, rmode->xfbHeight);
     GX_SetDispCopyYScale(GX_GetYScaleFactor(rmode->efbHeight,
                                             rmode->xfbHeight));
-    GX_SetCopyFilter(rmode->aa, rmode->sample_pattern, GX_TRUE,
+    // Enable GX edge anti-aliasing while retaining the mode's sample pattern.
+    GX_SetCopyFilter(GX_TRUE, rmode->sample_pattern, GX_TRUE,
                      rmode->vfilter);
     GX_SetPixelFmt(GX_PF_RGB8_Z24, GX_ZC_LINEAR);
     GX_SetCopyClear((GXColor){18, 28, 48, 255}, 0x00ffffff);
